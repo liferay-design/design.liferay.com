@@ -1,3 +1,13 @@
 [build.environment]
  PYTHON_VERSION = "3.10"
  NODE_VERSION = "18"
+
+# DESIGN-10801 — HSTS for design.liferay.com and every *.design.liferay.com host.
+# Netlify sends `max-age=31536000` by default; setting the header here replaces
+# that default, so max-age must stay in the value. `preload` is left out on
+# purpose: the HSTS preload list only accepts registrable domains (liferay.com),
+# not a subdomain like design.liferay.com.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
